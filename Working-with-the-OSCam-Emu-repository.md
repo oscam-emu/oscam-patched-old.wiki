@@ -18,7 +18,7 @@ Developers who want to contribute to the OSCam-Emu project might find these inst
 
 ***
 
-While the _oscam-svn_ branch is updated as frequently as possible, it is possible to get latest OSCam revisions directly from the OSCam SVN repository. This is **not recommended** though and the following commands **serve as a reference** for the Emu project maintainers only.
+While the _oscam-svn_ branch is updated frequently and kept up-to-date, it is possible to get latest OSCam revisions directly from the OSCam SVN repository. This is **not recommended** though and the following commands **serve as a reference** for the Emu project maintainers only.
 
 ### How to set up your local clone to track the OSCam SVN repository:
 

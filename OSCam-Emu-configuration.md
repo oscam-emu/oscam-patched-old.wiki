@@ -1,0 +1,5 @@
+* [Basic configuration](https://github.com/oscam-emu/oscam-patched/wiki/Basic-config)
+* [Biss configuration](https://github.com/oscam-emu/oscam-patched/wiki/BISS-config)
+* [Director configuration](https://github.com/oscam-emu/oscam-patched/wiki/Director-config)
+* [Drecrypt configuration](https://github.com/oscam-emu/oscam-patched/wiki/Drecrypt-config)
+* [PowerVU configuration](https://github.com/oscam-emu/oscam-patched/wiki/PowerVU-config)

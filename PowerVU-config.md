@@ -63,9 +63,9 @@ Example:
 
 Where:  
 
-	groupid   (2 bytes) :  Any 4 hex digits of your choice. Groups must be unique. Leading zeros are optional.
-	UA        (4 bytes) :  The Unique Address of the EMM key.
-	key       (7 bytes) :  The EMM key.
+	groupid (2 bytes) :  Any 4 hex digits of your choice. Groups must be unique. Leading zeros are optional.
+	UA      (4 bytes) :  The Unique Address of the EMM key.
+	key     (7 bytes) :  The EMM key.
 
 Example:
 

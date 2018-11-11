@@ -80,7 +80,7 @@ Example:
 For channels with the same service id, the correct ECM key will be detected automatically, but each key needs a unique groupid. Duplicate keys are no longer allowed. If there are any duplicates, only the last key in the file will be used. This also means that as new keys are found and appended to the file, they will automatically replace earlier keys.
 
 ### Note 2
-In order the auto update feature to work, the ECM keys must be "seeded". This is done by entering a dummy ECM key and a corresponding (i.e. with the same group id) EMM key, for example:
+In order the auto update feature to work, the ECM keys must be _seeded_. This is done by entering a dummy ECM key and a corresponding (i.e. with the same group id) EMM key, for example:
 
 	P 00010004 00 00000000000000
 	P 00010004 01 00000000000000

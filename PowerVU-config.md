@@ -24,17 +24,15 @@ B. Edit the global OSCam configuration with one of these ways:
 
 Where:  
 
-	groupid   (2 bytes) :  Any 4 hex digits of your choice. Groups must be unique.
-	                       Leading zeros are optional.
-	srvid     (2 bytes) :  Service ID of channel in hex with leading zeros
-	                       to make 4 hex digits.
-	key number (string) :  '00' for even or '01' for odd CW.
-	key       (7 bytes) :  ECM key.
+	groupid   (2 bytes) :  Any 4 hex digits of your choice. Groups must be unique. Leading zeros are optional.
+	srvid     (2 bytes) :  Service id of channel in hex with leading zeros to make 4 hex digits.
+	key number (string) :  '00' for even or '01' for odd key.
+	key       (7 bytes) :  The ECM key.
 
 Example:  
 
 	groupid    :  1
-	sid        :  25CA
+	srvid      :  25CA
 	key number :  00 and 01
 	key        :  11223344556677 and 8899AABBCCDDEE
 	
@@ -44,28 +42,30 @@ Example:
 Example:  
 
 	groupid    :  2
-	sid        :  0034
+	srvid      :  0034
 	key number :  00 and 01
 	key        :  00112233445566 and FF22334455AADD
 	
 	P 00020034 00 00112233445566
 	P 0020034 01 FF22334455AADD
 
-For channels with the same srvid the correct key will be detected automatically, but each key needs a unique groupid.  
-
 Example:
 
 	P 009E0234 01 11223344556677
 	P 00040234 01 22334455667788
 	P 013E0234 01 33445566778899
-	
-IMPORTANT: Duplicate keys are not allowed anymore - only the last instance will be used!
 
 ***
 
-## Syntax for AU keys in SoftCam.Key
+## Syntax for EMM keys in SoftCam.Key
 
 	P <groupid> <UA> <key>
+
+Where:  
+
+	groupid   (2 bytes) :  Any 4 hex digits of your choice. Groups must be unique. Leading zeros are optional.
+	UA        (4 bytes) :  The Unique Address of the EMM key.
+	key       (7 bytes) :  The EMM key.
 
 Example:
 
@@ -74,14 +74,27 @@ Example:
 	P 0004 22334455 33445566778899
 	P 013E 00112233 00112233445566
 
-Multiple UA keys are allowed for each group and each UA will update ALL ecm keys in the group.
+***
 
-NOTE: In order to work, the ecm keys must be "seeded" in the file for each SID you want to update, since the UA has no information about SIDs. So to add a key that is unknown, enter a dummy key to get updated, for example:
+### Note 1
+For channels with the same service id, the correct ECM key will be detected automatically, but each key needs a unique groupid. Duplicate keys are no longer allowed. If there are any duplicates, only the last key in the file will be used. This also means that as new keys are found and appended to the file, they will automatically replace earlier keys.
 
-	P 00010004 00 00000000000000000
-	P 00010004 01 00000000000000000
+### Note 2
+In order the auto update feature to work, the ECM keys must be "seeded". This is done by entering a dummy ECM key and a corresponding (i.e. with the same group id) EMM key, for example:
 
-NOTE: Duplicate PowerVu keys are no longer allowed (unnecessary since duplicate SIDs should now have a unique group ID.) So, if there are any duplicates, only the last key in the file will be used. This also means that as new keys are found and appended to the file, they will automatically replace earlier keys.
+	P 00010004 00 00000000000000
+	P 00010004 01 00000000000000
+	
+	P 0001 AABBCCDD 11223344556677
+
+When you tune into the channel with the service id '0004', the auto update function will run. After a while, a new ECM key will be written at the bottom of the SoftCam.Key file. This new ECM key will be used instead of the dummy one when opening the channel. For each service id, a dummy ECM key has to be added. Each EMM key will update _all_ ECM keys in the same group.
+
+### Note 3
+Multiple EMM keys are allowed for each group, but there is a maximum number of **32 EMM keys** that will be used when auto updating. When the auto update function runs, the algorithm does not match the group id. This means that these 32 EMM keys are chosen among _all groups_ that have an ECM key with the current channel's service id, and not necessarily from the 'correct' group. This design has two side effects:  
+* If there are many EMM keys for each group, there is a chance all 32 EMM keys are chosen from the 'wrong' group. Then the auto update function will never update the ECM keys.
+* Since no group id is matched, there is a chance the newly found ECM keys to be written to the 'wrong' group.  
+
+For best results, it is recommended to have **_no more than 10 EMM keys in each group_**, especially if you have many groups in your SoftCam.Key file, and make sure there are **_no EMM keys with the same UA belonging to different groups_**.
 
 ***
 

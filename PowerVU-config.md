@@ -49,12 +49,6 @@ Example:
 	P 00020034 00 00112233445566
 	P 0020034 01 FF22334455AADD
 
-Example:
-
-	P 009E0234 01 11223344556677
-	P 00040234 01 22334455667788
-	P 013E0234 01 33445566778899
-
 ***
 
 ## Syntax for EMM keys in SoftCam.Key
@@ -77,7 +71,13 @@ Example:
 ***
 
 ### Note 1
-For channels with the same service id, the correct ECM key will be detected automatically, but each key needs a unique groupid. Duplicate keys are no longer allowed. If there are any duplicates, only the last key in the file will be used. This also means that as new keys are found and appended to the file, they will automatically replace earlier keys.
+For channels with the same service id, the correct ECM key will be detected automatically, but each key needs a unique groupid. If you need different ECM keys for channels with the same service id, make sure they belong to different groups, like in the example:
+
+	P 009E0234 01 11223344556677
+	P 00040234 01 22334455667788
+	P 013E0234 01 33445566778899
+
+Duplicate keys (same groupid and same srvid) are not allowed. If there are any duplicates, only the last one in the SoftCam.Key file will be used. This also means that as new ECM keys are found and appended to the file, they will automatically replace earlier keys.
 
 ### Note 2
 In order the auto update feature to work, the ECM keys must be _seeded_. This is done by entering a dummy ECM key and a corresponding (i.e. with the same group id) EMM key, for example:

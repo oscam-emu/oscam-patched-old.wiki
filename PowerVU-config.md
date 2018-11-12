@@ -90,7 +90,7 @@ In order the auto update feature to work, the ECM keys must be _seeded_. This is
 When you tune into the channel with the service id '0004', the auto update function will run. After a while, a new ECM key will be written at the bottom of the SoftCam.Key file. This new ECM key will be used instead of the dummy one when opening the channel. For each service id, a dummy ECM key has to be added. Each EMM key will update _all_ ECM keys in the same group.
 
 ### Note 3
-Multiple EMM keys are allowed for each group, but there is a maximum number of **32 EMM keys** that will be used when auto updating. When the auto update function runs, the algorithm does not match the group id. This means that these 32 EMM keys are chosen among _all groups_ that have an ECM key with the current channel's service id, and not necessarily from the 'correct' group. This design has two side effects:  
+Multiple EMM keys are allowed for each group, but there is a maximum number of **32 EMM keys** that will be used when auto updating. When the auto update function runs, the algorithm does not match the group id. This means that these 32 EMM keys are chosen among _all groups_ that have an ECM key with the current channel's service id, and not necessarily from the 'correct' group. The effective number of EMM keys for auto updating is thus **32 per service id (channel)**. This design has two side effects:  
 * If there are many EMM keys for each group, there is a chance all 32 EMM keys are chosen from the 'wrong' group. Then the auto update function will never update the ECM keys.
 * Since no group id is matched, there is a chance the newly found ECM keys to be written to the 'wrong' group.  
 

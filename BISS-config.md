@@ -200,7 +200,7 @@ Under certain circumstances the enigma2 namespace misses the frequency and conta
 ### Note 7:
 On platforms other than enigma2, the namespace variable might not be available (zeroed or filled with garbage). In this case, the emulator skips the namespace hash key matching method and tries to find keys based on the universal hash or the other legacy methods (methods 2-7).
 
-### Note 8:  
+### Note 8:
 The correct ecm pid for a channel is only available when using _oscam dvbapi_ and local ecm requests. For example:
 
 	OSCam (dvbapi) <-> Emu
@@ -216,3 +216,10 @@ On network ecm requests (between 2 boxes connected via network protocols like cs
 	OSCam (box1) <-> (network connection through cs378x) <-> OSCam (box2) <-> Emu
 
 For this case, both the 'faulty ecm pid' and the 'All Feeds' matching patterns (methods 4 and 7) won't be available.
+
+### Note 9:
+Some services while being encrypted with a fixed control word (cw) are shown as unencrypted. In order to inform OSCam-Emu that such a service is indeed encrypted, the user has to add a line in the _oscam.dvbapi_ file. This can be done like in the example:
+
+	A: ::003D:01AB 2600:000000:1FFF # Service name
+
+The line above tells OSCam-Emu to treat the channel with service id equal to 003D and pmt pid equal to 01AB as encrypted, with caid 2600, provider 000000 and ecm pid 1FFF (which are the typical values for all BISS channels).

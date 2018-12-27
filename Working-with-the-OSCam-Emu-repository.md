@@ -5,9 +5,9 @@ The _oscam-patched_ repository consists of two branches:
 Developers who want to contribute to the OSCam-Emu project might find these instructions useful.
 
 ### How to clone the _oscam-patched_ repository and start coding:
+First you need to fork the _oscam-patched_ repository under your account. Then you can clone it locally with:
 
-`git clone https://github.com/oscam-emu/oscam-patched.git`  
-`git checkout master`
+`git clone https://github.com/your-user-name/oscam-patched.git`  
 
 ### How to keep your _oscam-patched_ repository in sync with the original _oscam-patched_ repository:
 

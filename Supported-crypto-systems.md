@@ -1,5 +1,6 @@
 Currently only the following crypto systems are available:
- - Biss (Mode 1)  
+ - Biss 1 (Mode 1)
+ - Compel
  - Cryptoworks
  - Drecrypt 2
  - Irdeto 2

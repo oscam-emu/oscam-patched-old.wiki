@@ -9,6 +9,18 @@ To enable the Stream Relay you have to:
 
 For PowerVu channels, caid is `0E00`. Compel channels don't have an actual caid, so the OSCam-Emu's free-to-air `FFFE` caid is used. For Rosscrypt1 channels the caid is `A101`. Multiple caid values, separated with commas are accepted. For example, setting caid to `0E00,FFFE` will enable the Stream Relay for PowerVu and Compel channels.
 
+### Adding a fake caid
+
+Some channels, while being encrypted, they don't have any caid set. The stream Relay server treats these channels as if they were using the Compel encryption. If a channel is in fact encrypted with a different crypto-system, then you have to add a "fake" caid for it. You can do this in the SoftCam.Key file, using the following syntax:
+
+	A <srvid><pmt pid> FAKE <caid>
+
+for example:
+
+	A 00040104 FAKE A101
+
+The above line will set a fake caid `A101` (RossCrypt1) for the channel with service id `0004` and pmt pid `0104`. All values are in hexadecimal format. The syntax is similar to the _A command_ that is used in oscam.dvbapi for the same purpose.
+
 ### Creating a modified channel list
 
 Stream Relay needs a modified channel list. First step is to get the streaming url for the channel you want to watch:

@@ -1,7 +1,7 @@
 ##  November 2018 update - Attention!
 
 From Emu version r775 and on, you need to tell OSCam to skip the checksum test for CWs.  
-This can be done by one of the following ways:
+This can be done by either of the following ways:
 
 A. Edit the Emu reader with one of these ways:
 

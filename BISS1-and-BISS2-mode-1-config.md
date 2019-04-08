@@ -1,6 +1,6 @@
 ## Introduction
 
-Support for BISS channels in the Emu has been greatly improved.
+Support for BISS mode 1 channels in the Emu has been greatly improved.
 
 The old code distinguished channels only by using the service id (sid) and any one of the ecm pid (which for 99.99% of the channels is the same) or the channel's video and audio pids. As a result there were too many key clashes in the SoftCam.Key file. These formal (legacy) methods of channel identification remain in the new code as well for backwards compatibility and for those users that have a small number of keys in their SoftCam.Key and don't experience collisions. This way no editing is needed for the SoftCam.Key to work with the revised BISS code.
 
@@ -17,7 +17,7 @@ The emulator now supports 7 different key formats in SoftCam.Key. The search for
 
 ### 1 - Match key by namespace hash (highest priority) (enigma2 only)
 
-	F <namespace hash> 00 <key>
+	F <namespace hash> 00000000 <key>
 	
 where  
 
@@ -29,11 +29,11 @@ Example:
 	namespace hash :  CE466C4E
 	key            :  1122334455667788
 
-	F CE466C4E 00 1122334455667788
+	F CE466C4E 00000000 1122334455667788
 
 ### 2 - Match key by universal hash
 
-	F <universal hash> 00 <key>
+	F <universal hash> 00000000 <key>
 	
 where  
 
@@ -45,13 +45,13 @@ Example:
 	universal hash :  A41FC067
 	key            :  1122334455667788
 
-	F A41FC067 00 1122334455667788
+	F A41FC067 00000000 1122334455667788
 
-### 3 - Match key by tsid and onid combination (new method - December 2017)
+### 3 - Match key by tsid and onid combination
 
 This is a special key searching method that is very useful when there are many channels on a transponder using the same BISS key. With this method, a single key line in the SoftCam.Key file can serve all channels on that specific transponder mux. Please note though, this method is not available for every transponder. See _note 5_ for more details.
 
-	F <tsid><onid> 00 <key>
+	F <tsid><onid> 00000000 <key>
 
 where  
 
@@ -65,11 +65,11 @@ Example:
 	onid    :  0987
 	key     :  1122334455667788
 
-	F 01230987 00 1122334455667788
+	F 01230987 00000000 1122334455667788
 
 ### 4 - Match key by faulty ecm pid
 
-	F <sid><ecm pid> 00 <key>
+	F <sid><ecm pid> 00000000 <key>
 
 where  
 
@@ -83,11 +83,11 @@ Example:
 	ecm pid :  FEFE
 	key     :  1122334455667788
 
-	F 0002FEFE 00 1122334455667788
+	F 0002FEFE 00000000 1122334455667788
 
 ### 5 - Match key by audio pid, or video pid, or pmt pid
 
-	F <sid><pid> 00 <key>
+	F <sid><pid> 00000000 <key>
 
 where  
 
@@ -101,11 +101,11 @@ Example:
 	pid :  1020
 	key :  1122334455667788
 
-	F 00011020 00 1122334455667788
+	F 00011020 00000000 1122334455667788
 	
 ### 6 - Match key by service id alone
 
-	F <sid>1FFF 00 <key>
+	F <sid>1FFF 00000000 <key>
 
 where  
 
@@ -118,13 +118,13 @@ Example:
 	sid:  0100
 	key:  1122334455667788
 
-	F 01001FFF 00 1122334455667788
+	F 01001FFF 00000000 1122334455667788
 	
 ### 7 - Default "All Feeds" key (lowest priority)
 
 If no matching key is found for a channel, the default key is used (if present). This is useful for events with many feeds that all use the same key. In this case, instead of having one key entry for each feed, you can use the default "All Feeds" key.
 
-	F A11FEED5 00 <key>
+	F A11FEED5 00000000 <key>
 
 where  
 
@@ -135,7 +135,7 @@ Example:
 
 	key: 1122334455667788
 
-	F A11FEED5 00 1122334455667788
+	F A11FEED5 00000000 1122334455667788
 
 ***
 
@@ -157,16 +157,16 @@ Lines 5-8 correspond to the old key matching methods based on the channel pids. 
 Line 9 correspond to the service id alone pid search.  
 Line 10 correspond to the default _"All Feeds"_ key.
 
-	(emu) Key not found: F D325D0F7 00
-	(emu) Example key based on namespace hash: F D325D0F7 00 XXXXXXXXXXXXXXXX ;  10.0E 11483V sid:0001 added: 2017-10-21 @ 12:04
-	(emu) Key not found: F 8FFAC845 00
-	(emu) Example key based on universal hash: F 8FFAC845 00 XXXXXXXXXXXXXXXX ; av:3 pmt:03E9 sid:0001 added: 2017-10-21 @ 12:04
-	(emu) Key not found: F 00010FA1 00
-	(emu) Key not found: F 00010BB9 00
-	(emu) Key not found: F 000107D1 00
-	(emu) Key not found: F 000103E9 00
-	(emu) Key not found: F 00011FFF 00
-	(emu) Key not found: F A11FEED5 00
+	(emu) Key not found: F D325D0F7 00000000
+	(emu) Example key based on namespace hash: F D325D0F7 00000000 XXXXXXXXXXXXXXXX ;  10.0E 11483V sid:0001 added: 2017-10-21 @ 12:04
+	(emu) Key not found: F 8FFAC845 00000000
+	(emu) Example key based on universal hash: F 8FFAC845 00000000 XXXXXXXXXXXXXXXX ; av:3 pmt:03E9 sid:0001 added: 2017-10-21 @ 12:04
+	(emu) Key not found: F 00010FA1 00000000
+	(emu) Key not found: F 00010BB9 00000000
+	(emu) Key not found: F 000107D1 00000000
+	(emu) Key not found: F 000103E9 00000000
+	(emu) Key not found: F 00011FFF 00000000
+	(emu) Key not found: F A11FEED5 00000000
 	(emu) ECM failed: Key not found
 
 ### Note 4:
@@ -178,17 +178,17 @@ The tsid, onid combination (method 3) is available only when these two identifie
 ### Note 6:
 Under certain circumstances the enigma2 namespace misses the frequency and contains only the position information. If so, the tsid (transport stream id) and the onid (original network id) are used together with service id and the stripped namespace to calculate the namespace hash. This way, the namespace hash remains unique for every channel. The printed example key contains the tsid and onid (among with orbital position and service id information) instead of the frequency. 
 
-	(emu) Key not found: F 2FC52124 00
-	(emu) Example key based on namespace hash: F 2FC52124 00 XXXXXXXXXXXXXXXX ;   3.0E  212C:0002:0028 added: 2017-10-21 @ 12:23
-	(emu) Key not found: F DF5D0185 00
-	(emu) Example key based on universal hash: F DF5D0185 00 XXXXXXXXXXXXXXXX ; av:4 pmt:0102 sid:0028 added: 2017-10-21 @ 12:23
-	(emu) Key not found: F 00280BBB 00
-	(emu) Key not found: F 002802B2 00
-	(emu) Key not found: F 002802A8 00
-	(emu) Key not found: F 0028008D 00
-	(emu) Key not found: F 00280102 00
-	(emu) Key not found: F 00281FFF 00
-	(emu) Key not found: F A11FEED5 00
+	(emu) Key not found: F 2FC52124 00000000
+	(emu) Example key based on namespace hash: F 2FC52124 00000000 XXXXXXXXXXXXXXXX ;   3.0E  212C:0002:0028 added: 2017-10-21 @ 12:23
+	(emu) Key not found: F DF5D0185 00000000
+	(emu) Example key based on universal hash: F DF5D0185 00000000 XXXXXXXXXXXXXXXX ; av:4 pmt:0102 sid:0028 added: 2017-10-21 @ 12:23
+	(emu) Key not found: F 00280BBB 00000000
+	(emu) Key not found: F 002802B2 00000000
+	(emu) Key not found: F 002802A8 00000000
+	(emu) Key not found: F 0028008D 00000000
+	(emu) Key not found: F 00280102 00000000
+	(emu) Key not found: F 00281FFF 00000000
+	(emu) Key not found: F A11FEED5 00000000
 	(emu) ECM failed: Key not found
 
 ### Note 7:
@@ -217,3 +217,10 @@ Some services while being encrypted with a fixed control word (cw) are shown as 
 	A: ::003D:01AB 2600:000000:1FFF # Service name
 
 The line above tells OSCam-Emu to treat the channel with service id equal to 003D and pmt pid equal to 01AB as encrypted, with caid 2600, provider 000000 and ecm pid 1FFF (which are the typical values for all BISS channels).
+
+### Note 10:
+Both BISS1 and BISS2 mode 1 are supported. OSCam-Emu treats them the same way, meaning that every single key matching method available for BISS1 is also available for BISS2 channels. The only difference between BISS1 and BISS2 mode 1 keys (control words) is that one uses 8 byte CWs, while the other 16 byte CWs. For example, here are 2 BISS keys, one for BISS1 and one for BISS2:
+
+	F 00101FFF 00000000 1020304050607080 ; BISS1 mode 1 key
+	F 01201FFF 00000000 00112233445566778899AABBCCDDEEFF ; BISS2 mode 1 key
+

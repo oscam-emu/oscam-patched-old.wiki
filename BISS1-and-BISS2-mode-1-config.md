@@ -219,7 +219,7 @@ Some services while being encrypted with a fixed control word (cw) are shown as 
 The line above tells OSCam-Emu to treat the channel with service id equal to 003D and pmt pid equal to 01AB as encrypted, with caid 2600, provider 000000 and ecm pid 1FFF (which are the typical values for all BISS channels).
 
 ### Note 10:
-Both BISS1 and BISS2 mode 1 are supported. OSCam-Emu treats them the same way, meaning that every single key matching method available for BISS1 is also available for BISS2 channels. The only difference between BISS1 and BISS2 mode 1 keys (control words) is that one uses 8 byte CWs, while the other 16 byte CWs. For example, here are 2 BISS keys, one for BISS1 and one for BISS2:
+Both BISS1 and BISS2 mode 1 are supported. OSCam-Emu treats them the same way, meaning that every single key matching method available for BISS1 is also available for BISS2 channels. The only difference between BISS1 and BISS2 mode 1 keys (control words) is that one uses 8 byte CWs, while the other 16 byte CWs. For example, below are two BISS keys, one for BISS1 and one for BISS2:
 
 	F 00101FFF 00000000 1020304050607080 ; BISS1 mode 1 key
 	F 01201FFF 00000000 00112233445566778899AABBCCDDEEFF ; BISS2 mode 1 key

@@ -68,6 +68,52 @@ Example:
 
 ***
 
+## Matching ECM and EMM keys based on transponder (new method - May 2019)
+
+The traditional method of getting ECM keys is based on matching the _srvid_ of the channel only. This means the ECM algorithm does not match the _group id_ at all when searching for the ECM key. If many ECM keys with the same _srvid_ (see _Note 1_ below) are present in the SoftCam.Key, they are all tried until the correct one is found.
+
+In addition, the EMM algorithm does not match the _group id_ as well. The EMM keys used for auto updating can be chosen from various groups (see _Note 3_) and as a result wrong EMM keys can be used.
+
+The new approach is to utilize the _group id_ of the channel when the ECM and EMM algorithms run. In order OSCam-Emu to know what is the correct _group id_ to use, it calculates a hash based on _tsid_, _onid_ and _enigma namespace_ of the transponder. The user then needs to enter a new line in the SoftCam.key telling OSCam-Emu which _group id_ to use for each transponder (hash).
+
+The syntax for this line is the following:
+
+	P <hash> GROUP <groupid>
+
+Where:  
+
+	hash    (4 bytes) :  Transponder hash calculated automatically by OSCam-Emu. Use debug level 2 to display it.
+	groupid (2 bytes) :  The group id that is used for the ECM and EMM keys.
+
+Example:
+
+	P BF175115 GROUP 0080 ; 12303 V, 0.8°W
+	P ACE05CA0 GROUP 0080 ; 12360 V, 4.8°E
+	
+	P 9798A8F2 GROUP 0900 ; 11804 V, 9.0°E
+
+Transponders using the same ECM and EMM keys should use the same group (this should be the case for the traditional method as well) and thus multiple "GROUP" entries should exist for that _group id_.
+
+After adding the GROUP instruction for a group, the next step is to remove all ECM keys for that group and enter a new one with the dummy _srvid_ 0xFFFF. For example:
+
+	P 0900FFFF 00 00000000000000 ; ECM Key
+	P 0900FFFF 01 00000000000000 ; ECM Key
+
+The EMM keys should remain untouched. After restarting the Emu reader, the new method should take over for both the ECM algorithm and the EMM (AU) aglorithm.
+
+The advantages of this new method are many:
+
+* One ECM key is used for all channels in a transponder, so the SoftCam.Key has smaller size and it's easier to maintain and update.
+* Memory consumption is lower and getting the correct key is faster. 
+* All problems described in _Note 3_ are disappeared, which makes creating a proper, trouble-free SoftCam.Key easier for all.
+
+On the other hand there is a couple of drawbacks:
+
+* The application of this new method is limited to STBs utilizing the enigma namespace, like enigma2 and TVheadend, VDR, etc.
+* It cannot be used in the stream relay, because non of the tsid, onid, and enigma namespace are available.
+
+***
+
 ### Note 1
 For channels with the same service id, the correct ECM key will be detected automatically, but each key needs a unique groupid. If you need different ECM keys for channels with the same service id, make sure they belong to different groups, like in the example:
 
@@ -93,6 +139,8 @@ Multiple EMM keys are allowed for each group, but there is a maximum number of *
 * Since no group id is matched, there is a chance the newly found ECM keys to be written to the 'wrong' group.  
 
 For best results, it is recommended to have **_no more than 10 EMM keys in each group_**, especially if you have many groups in your SoftCam.Key file, and make sure there are **_no EMM keys with the same UA belonging to different groups_**.
+
+When using the new method for matching ECM and EMM keys based on transponder, all considerations described above are gone. Only limitation is **_the maximum number of EMM keys that can be used per group are 32_**.
 
 ***
 

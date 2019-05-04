@@ -107,10 +107,7 @@ The advantages of this new method are many:
 * Memory consumption is lower and getting the correct key is faster. 
 * All problems described in _Note 3_ are disappeared, which makes creating a proper, trouble-free SoftCam.Key easier for all.
 
-On the other hand there is a couple of drawbacks:
-
-* The application of this new method is limited to STBs utilizing the enigma namespace, like enigma2 and TVheadend, VDR, etc.
-* It cannot be used in the stream relay, because non of the tsid, onid, and enigma namespace are available.
+On the other hand there is one drawback: The application of this new method is limited to STBs utilizing the enigma namespace, like enigma2 boxes and TVheadend, VDR, etc.
 
 ***
 

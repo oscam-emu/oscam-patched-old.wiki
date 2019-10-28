@@ -13,7 +13,7 @@ Using hashes to match keys, we get a distinct (unique in the case of namespace h
 
 ## Syntax for keys in SoftCam.Key
 
-The emulator now supports 7 different key formats in SoftCam.Key. The search for a matching key is done from the highest priority (tightest test) to the lowest priority (loosest test).
+The emulator now supports 6 different key formats in SoftCam.Key. The search for a matching key is done from the highest priority (tightest test) to the lowest priority (loosest test).
 
 ### 1 - Match key by namespace hash (highest priority) (enigma2 only)
 
@@ -174,33 +174,16 @@ Under certain circumstances the enigma2 namespace misses the frequency and conta
 	(emu) ECM failed: Key not found
 
 ### Note 7:
-On platforms other than enigma2, the namespace variable might not be available (zeroed or filled with garbage). In this case, the emulator skips the namespace hash key matching method and tries to find keys based on the universal hash or the other legacy methods (methods 2-7).
+On platforms other than enigma2, the namespace variable might not be available (zeroed or filled with garbage). In this case, the emulator skips the namespace hash key matching method and tries to find keys based on the universal hash or the other legacy methods (methods 2-6).
 
 ### Note 8:
-The correct ecm pid for a channel is only available when using _oscam dvbapi_ and local ecm requests. For example:
-
-	OSCam (dvbapi) <-> Emu
-			
-When using another client like _cccam_, the ecm pid seen by the emulator will always be '1FFF'. For example:
-
-	cccam <-> OSCam <-> Emu
-
-Thus, for those rare cases where the channel's ecm pid is 'faulty' (other than 1FFF), the third priority search (method 4 above) will not work. Use one of the other matching patterns instead, for example matching by sid alone (method 6).
-
-On network ecm requests (between 2 boxes connected via network protocols like cs357x or cs378x) the ecm pid will always  be '0', even if dvbapi is used. For example:
-
-	OSCam (box1) <-> (network connection through cs378x) <-> OSCam (box2) <-> Emu
-
-For this case, both the 'faulty ecm pid' and the 'All Feeds' matching patterns (methods 4 and 7) won't be available.
-
-### Note 9:
 Some services while being encrypted with a fixed control word (cw) are shown as unencrypted. In order to inform OSCam-Emu that such a service is indeed encrypted, the user has to add a line in the _oscam.dvbapi_ file. This can be done like in the example:
 
 	A: ::003D:01AB 2600:000000:1FFF # Service name
 
 The line above tells OSCam-Emu to treat the channel with service id equal to 003D and pmt pid equal to 01AB as encrypted, with caid 2600, provider 000000 and ecm pid 1FFF (which are the typical values for all BISS channels).
 
-### Note 10:
+### Note 9:
 Both BISS1 and BISS2 mode 1 are supported. OSCam-Emu treats them the same way, meaning that every single key matching method available for BISS1 is also available for BISS2 channels. The only difference between BISS1 and BISS2 mode 1 keys (control words) is that one uses 8 byte CWs, while the other 16 byte CWs. For example, below are two BISS keys, one for BISS1 and one for BISS2:
 
 	F 00101FFF 00000000 1020304050607080 ; BISS1 mode 1 key

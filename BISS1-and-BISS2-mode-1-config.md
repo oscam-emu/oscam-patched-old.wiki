@@ -67,25 +67,7 @@ Example:
 
 	F 01230987 00000000 1122334455667788
 
-### 4 - Match key by faulty ecm pid
-
-	F <sid><ecm pid> 00000000 <key>
-
-where  
-
-	sid     (2 bytes) :  the service id of the channel
-	ecm pid (2 bytes) :  the ecm pid of the channel only if it's different than '1FFF' (faulty, per BISS specs)
-	key     (8 bytes) :  the key (Control Word - CW) with or without the checksum bytes set
-	
-Example:
-
-	sid     :  0002
-	ecm pid :  FEFE
-	key     :  1122334455667788
-
-	F 0002FEFE 00000000 1122334455667788
-
-### 5 - Match key by audio pid, or video pid, or pmt pid
+### 4 - Match key by audio pid, or video pid, or pmt pid
 
 	F <sid><pid> 00000000 <key>
 
@@ -103,7 +85,7 @@ Example:
 
 	F 00011020 00000000 1122334455667788
 	
-### 6 - Match key by service id alone
+### 5 - Match key by service id alone
 
 	F <sid>1FFF 00000000 <key>
 
@@ -120,7 +102,7 @@ Example:
 
 	F 01001FFF 00000000 1122334455667788
 	
-### 7 - Default "All Feeds" key (lowest priority)
+### 6 - Default "All Feeds" key (lowest priority)
 
 If no matching key is found for a channel, the default key is used (if present). This is useful for events with many feeds that all use the same key. In this case, instead of having one key entry for each feed, you can use the default "All Feeds" key.
 

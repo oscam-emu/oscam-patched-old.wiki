@@ -9,7 +9,7 @@ First you need to fork the _oscam-patched_ repository under your account. Otherw
 
 `git clone https://github.com/your-user-name/oscam-patched.git`  
 
-### How to keep your _oscam-patched_ repository in sync with the original _oscam-patched_ repository:
+### How to keep your _oscam-patched_ fork in sync with the original _oscam-patched_ repository:
 
 `git remote add --track master upstream https://github.com/oscam-emu/oscam-patched.git`  
 `git fetch upstream`  

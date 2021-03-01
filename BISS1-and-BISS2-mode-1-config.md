@@ -27,9 +27,9 @@ where
 Example:
 
 	namespace hash :  CE466C4E
-	key            :  1122334455667788
+	key            :  1122330055667700
 
-	F CE466C4E 00000000 1122334455667788
+	F CE466C4E 00000000 1122330055667700
 
 ### 2 - Match key by universal hash
 
@@ -43,9 +43,9 @@ where
 Example:
 
 	universal hash :  A41FC067
-	key            :  1122334455667788
+	key            :  1122330055667700
 
-	F A41FC067 00000000 1122334455667788
+	F A41FC067 00000000 1122330055667700
 
 ### 3 - Match key by tsid and onid combination
 
@@ -63,9 +63,9 @@ Example:
 
 	tsid    :  0123
 	onid    :  0987
-	key     :  1122334455667788
+	key     :  1122330055667700
 
-	F 01230987 00000000 1122334455667788
+	F 01230987 00000000 1122330055667700
 
 ### 4 - Match key by audio pid, or video pid, or pmt pid
 
@@ -81,26 +81,27 @@ Example:
 
 	sid :  0001
 	pid :  1020
-	key :  1122334455667788
+	key :  1122330055667700
 
-	F 00011020 00000000 1122334455667788
+	F 00011020 00000000 1122330055667700
 	
-### 5 - Match key by service id alone
+### 5 - Match key by service id and ecm pid
 
-	F <sid>1FFF 00000000 <key>
+	F <sid><ecm pid> 00000000 <key>
 
 where  
 
-	sid (2 bytes) :  the service id of the channel
-	1FFF          :  the default ecmpid for all BISS channels
-	key (8 bytes) :  the key (Control Word - CW) with or without the checksum bytes set
+	sid (2 bytes)     :  the service id of the channel
+	ecm pid (2 bytes) :  the ecm pid of the channel (99.99% of the cases will be 1FFF)
+	key (8 bytes)     :  the key (Control Word - CW) with or without the checksum bytes set
 	
 Example:
 
 	sid:  0100
-	key:  1122334455667788
+	ecm pid:  1FFF
+	key:  1122330055667700
 
-	F 01001FFF 00000000 1122334455667788
+	F 01001FFF 00000000 1122330055667700
 	
 ### 6 - Default "All Feeds" key (lowest priority)
 
@@ -115,9 +116,9 @@ where
 	
 Example:
 
-	key: 1122334455667788
+	key: 1122330055667700
 
-	F A11FEED5 00000000 1122334455667788
+	F A11FEED5 00000000 1122330055667700
 
 ***
 
@@ -125,19 +126,14 @@ Example:
 In the old BISS code, both "00" and "01" key types were used. The updated code automatically converts these keys to the new "00000000" never expiring (see _Note 2_), _evergreen_ key (no action is required from the user). This is done in the Emu internally and no change is written to the SoftCam.Key file.
 
 ### Note 2:
-Date-coded keys is a advanced feature that allows users to set an **expiration date** for their BISS keys. This is extremely useful for feed hunters that want their keys to last for a specific period of time (while the feed is active). It helps avoiding key collisions and prevents serving bad keys, since expired keys are no longer used by the Emu. Date-coded keys can be enabled from the Emu's settings in the webif and are disabled by default. They can be used in the _namespace hash_, _universal hash_ and _"All Feeds"_ search methods, the three most suitable methods for feed keys.  
+Date-coded keys is an advanced feature that allows users to set the **expiration date** for their BISS keys. This is extremely useful for feed hunters that want their keys to last for a specific period of time (while the feed is active). It helps avoiding key collisions and prevents serving bad keys, since expired keys are no longer used by the Emu. Date-coded keys can be enabled from the Emu's settings in the webif and are disabled by default. They can be used in the _namespace hash_, _universal hash_ and _"All Feeds"_ search methods, the three most suitable methods for feed keys.  
 
-To set an _expiration date_ for a BISS key, the unused "00" field in each key line is utilized. This field now represents the expiration date of the key. The date is entered in a YYMMDDhh (year, month, day, hour) format. For example, setting an expiration date of "17122510" means the key will expire December 25, 2017 at 10:00 a.m. local time. Keys with an expiration date of "00000000" will never expire and are valid forever. Same is true for the legacy "00" and "01" keys (see _Note 1_). When the date-coded keys are enabled, the key's expiration date is evaluated before it is loaded from the SoftCam.Key and before it is served to an ecm request. When date-coded keys are disabled, all keys, whatever their expiration date is set to, are used for serving ecm requests.  
+To set an _expiration date_ for a BISS key, the unused "00000000" field in each key line is utilized. This field now represents the expiration date of the key. The date is entered in a YYMMDDhh (year, month, day, hour) format. For example, setting an expiration date of "17122510" means the key will expire December 25, 2017 at 10:00 a.m. local time. Keys with an expiration date of "00000000" will never expire and are valid forever. Same is true for the legacy "00" and "01" keys, as they are internally converted to the _evergreen_ "00000000" key (see _Note 1_). When the date-coded keys are enabled, the key's expiration date is evaluated before it is loaded from the SoftCam.Key and before it is served to an ecm request. When date-coded keys are disabled, all keys, whatever their expiration date is set to, are used for serving ecm requests.  
 
 **IMPORTANT: When using the date-coded keys setting a correct date and time to the receiver is crucial! Users are advised to use ntp based time instead of transponder time in their stbs.**
 
 ### Note 3:
-OSCam-Emu informs the user about all possible key formats for a given channel.  
-Lines 1-2 correspond to the namespace hash. An example key (with orbital position, frequency and service id information) is printed to copy and paste in your SoftCam.Key file.  
-Lines 3-4 correspond to the universal hash. An example key (with audio/video pid count, pmt pid and service id information) is printed to copy and paste in your SoftCam.Key file.  
-Lines 5-8 correspond to the old key matching methods based on the channel pids. Notice that the pid search is done in reverse order (which usually is audio pids first, then video pid, then pmt pid) to better identify channels where they share identical video pid but have variable counts of audio pids.  
-Line 9 correspond to the service id alone pid search.  
-Line 10 correspond to the default _"All Feeds"_ key.
+OSCam-Emu informs the user about all possible key formats for a given channel. See below:  
 
 	(emu) Key not found: F D325D0F7 00000000
 	(emu) Example key based on namespace hash: F D325D0F7 00000000 XXXXXXXXXXXXXXXX ;  10.0E 11483V sid:0001 added: 2017-10-21 @ 12:04
@@ -151,6 +147,12 @@ Line 10 correspond to the default _"All Feeds"_ key.
 	(emu) Key not found: F A11FEED5 00000000
 	(emu) ECM failed: Key not found
 
+Lines 1-2 correspond to the namespace hash. An example key (with orbital position, frequency and service id information) is printed to copy and paste in your SoftCam.Key file.  
+Lines 3-4 correspond to the universal hash. An example key (with audio/video pid count, pmt pid and service id information) is printed to copy and paste in your SoftCam.Key file.  
+Lines 5-8 correspond to the old key matching methods based on the channel pids. Notice that the pid search is done in reverse order (which usually is audio pids first, then video pid, then pmt pid) to better identify channels where they share identical video pid but have variable counts of audio pids.  
+Line 9 correspond to the service id and ecm pid combination search.  
+Line 10 correspond to the default _"All Feeds"_ key.
+
 ### Note 4:
 For namespace hash, when frequency information is available, the emulator also calculates hashes that correspond to small frequency shifts (+/- 1MHz and +/-2MHz) to allow universality of the namespace hashes among users with different setups (e.g network ecms). These hashes are not shown, but if such a key is found, the user will be informed.
 
@@ -158,7 +160,7 @@ For namespace hash, when frequency information is available, the emulator also c
 The tsid, onid combination (method 3) is available only when these two identifiers have somewhat _meaningful_ values (should not be both 0 or 1 for example). In this case, the tsid and onid combination is deemed valid by enigma2 and the namespace is stripped off (i.e. lacks) the frequency part (see _note 6_).
 
 ### Note 6:
-Under certain circumstances the enigma2 namespace misses the frequency and contains only the position information. If so, the tsid (transport stream id) and the onid (original network id) are used together with service id and the stripped namespace to calculate the namespace hash. This way, the namespace hash remains unique for every channel. The printed example key contains the tsid and onid (among with orbital position and service id information) instead of the frequency. 
+Under certain circumstances the enigma2 namespace misses the frequency and contains only the position information. If so, the tsid (transport stream id) and the onid (original network id) are used together with service id and the stripped namespace to calculate the namespace hash. This way, the namespace hash remains unique for every channel. The printed example key contains the tsid and onid (among with orbital position and service id information) instead of the frequency:
 
 	(emu) Key not found: F 2FC52124 00000000
 	(emu) Example key based on namespace hash: F 2FC52124 00000000 XXXXXXXXXXXXXXXX ;   3.0E  212C:0002:0028 added: 2017-10-21 @ 12:23
@@ -184,8 +186,8 @@ Some services while being encrypted with a fixed control word (cw) are shown as 
 The line above tells OSCam-Emu to treat the channel with service id equal to 003D and pmt pid equal to 01AB as encrypted, with caid 2600, provider 000000 and ecm pid 1FFF (which are the typical values for all BISS channels).
 
 ### Note 9:
-Both BISS1 and BISS2 mode 1 are supported. OSCam-Emu treats them the same way, meaning that every single key matching method available for BISS1 is also available for BISS2 channels. The only difference between BISS1 and BISS2 mode 1 keys (control words) is that one uses 8 byte CWs, while the other 16 byte CWs. For example, below are two BISS keys, one for BISS1 and one for BISS2:
+Both BISS1 and BISS2 mode 1 are supported. OSCam-Emu treats them the same way, meaning that every single key matching method available for BISS1 is also available for BISS2 channels. The only difference between BISS1 and BISS2 mode 1 keys (control words) is that the first uses 8 byte CWs, while the second 16 byte CWs. For example, below are two BISS keys, one for BISS1 and one for BISS2:
 
-	F 00101FFF 00000000 1020304050607080 ; BISS1 mode 1 key
-	F 01201FFF 00000000 00112233445566778899AABBCCDDEEFF ; BISS2 mode 1 key
+	F 00101FFF 00000000 1122330055667700 ; BISS1 mode 1 key
+	F 00201FFF 00000000 00112233445566778899AABBCCDDEEFF ; BISS2 mode 1 key
 

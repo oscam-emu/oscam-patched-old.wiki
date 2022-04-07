@@ -27,7 +27,7 @@ Examples:
 
 ### Syntax for EMM Keys
 
-BISS2 mode CA EMM keys are essentially RSA Private keys (with a length of 2048 bits). They are stored in external PEM files and loaded when OSCam-Emu starts. They should be placed in the same folder where the SoftCam.Key is and named like "biss2_private_XX.pem", with "XX" being a 2 digit number from 00 to 15. Currently a maximum of 16 different EMM keys is supported, but this number can easily increase if necessary (in an future version).
+BISS2 mode CA EMM keys are essentially RSA Private keys (with a length of 2048 bits). They are stored in external PEM files and loaded when OSCam-Emu starts. They should be placed in the same folder where the SoftCam.Key is and named like "biss2_private_XX.pem", with "XX" being a 2 digit number from 00 to 15. Currently a maximum of 16 different EMM keys is supported, but this number can be increased if necessary (in an future version).
 
 EMM keys are stored internally in OSCam-Emu and are not saved in SoftCam.Key. The content of the PEM file (the actual key) is not visible to the user, since there is no need for that.
 
